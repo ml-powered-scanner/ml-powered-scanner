@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>ML-Powered Vulnerability Scanner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #007cba;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #005a87;
+        }
+
+        .result {
+            display: none;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔍 ML-Powered Vulnerability Scanner</h1>
+
+        <div class="card">
+            <h2>Target Information</h2>
+            <input type="text" id="targetIp" value="web_victim" placeholder="Enter target IP/hostname">
+            <button onclick="startScan()">Start Vulnerability Scan</button>
+        </div>
+
+        <div id="loading" style="display: none;">
+            <h3>🔄 Scanning in progress...</h3>
+        </div>
+
+        <div id="result" class="result">
+            <div class="card">
+                <h2>Scan Results</h2>
+                <div id="predictionResult"></div>
+            </div>
+
+            <div class="card">
+                <h2>AI Explanation</h2>
+                <div id="explanationResult"></div>
+            </div>
+
+            <div class="card">
+                <h2>Recommended Attack Script</h2>
+                <pre id="attackScriptResult"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function startScan() {
+            const targetIp = document.getElementById('targetIp').value;
+            const loading = document.getElementById('loading');
+            const result = document.getElementById('result');
+
+            loading.style.display = 'block';
+            result.style.display = 'none';
+
+            try {
+                const response = await fetch('/scan', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ target_ip: targetIp })
+                });
+
+                const data = await response.json();
+
+                loading.style.display = 'none';
+
+                if (data.status === 'success') {
+                    document.getElementById('predictionResult').innerHTML =
+                        `<h3>Vulnerability Detected: <span style="color: red;">${data.prediction}</span></h3>`;
+                    document.getElementById('explanationResult').innerHTML =
+                        `<p>${data.explanation}</p>`;
+                    document.getElementById('attackScriptResult').textContent = data.attack_script;
+                    result.style.display = 'block';
+                } else {
+                    alert('Scan failed: ' + data.message);
+                }
+            } catch (error) {
+                loading.style.display = 'none';
+                alert('Error: ' + error.message);
+            }
+        }
+    </script>
+</body>
+
+</html>

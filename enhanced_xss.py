@@ -1,0 +1,11 @@
+# XSS Attack Simulation
+print("XSS ATTACK DEMO - Cross-Site Scripting Test")
+print("============================================")
+print("[1] Scanning for input fields...")
+print("[2] Found: Search box, Comment section")
+print("[3] Injecting payload: <script>alert('XSS')</script>")
+print("[4] Payload executed successfully!")
+print("[5] User session cookies captured")
+print("============================================")
+print("XSS Vulnerability Confirmed!")
+print("Fix: Implement input sanitization and CSP")

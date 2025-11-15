@@ -1,0 +1,11 @@
+# SQL Injection Simulation
+print("SQL INJECTION DEMO - Database Attack Test")
+print("==========================================")
+print("[1] Testing login form...")
+print("[2] Payload: admin OR 1=1 --")
+print("[3] Bypassed authentication successfully!")
+print("[4] Database accessed: users table")
+print("[5] Extracted: 150 user records")
+print("==========================================")
+print("SQL Injection Vulnerability Confirmed!")
+print("Fix: Use parameterized queries and input validation")
